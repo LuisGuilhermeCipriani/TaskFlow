@@ -13,9 +13,9 @@ import { FontAwesome } from '@expo/vector-icons';
 import api from '../../services/api';
 
 export default function CreateLogin() {
+    const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [rememberMe, setRememberMe] = useState('');
 
     return (
         <LinearGradient colors={['#3f2b96', '#b300ffff']} style={styles.container}>
@@ -23,12 +23,24 @@ export default function CreateLogin() {
                 <View style={styles.avatarCircle}>
                     <FontAwesome name="user" size={50} color="#7f00ff" />
                 </View>
-                <Text style={styles.headerText}>Login de Usuário</Text>
+                <Text style={styles.headerText}>Cadastro de Usuário</Text>
             </View>
 
             <View style={styles.loginBox}>
+
                 <View style={styles.inputContainer}>
                     <FontAwesome name="user" size={20} color="#fff" style={styles.inputIcon} />
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Nome"
+                        placeholderTextColor="#fff"
+                        value={name}
+                        onChangeText={setName}
+                    />
+                </View>
+
+                <View style={styles.inputContainer}>
+                    <FontAwesome name="envelope" size={20} color="#fff" style={styles.inputIcon} />
                     <TextInput
                         style={styles.input}
                         placeholder="E-mail"
@@ -50,29 +62,14 @@ export default function CreateLogin() {
                     />
                 </View>
 
-                <View style={styles.optionsRow}>
-                    <View style={styles.checkboxContainer}>
-                        <Checkbox
-                            value={rememberMe}
-                            onValueChange={setRememberMe}
-                            color={rememberMe ? '#fff' : undefined}
-                            style={styles.checkbox}
-                        />
-                        <Text style={styles.rememberText}>Lembre-me</Text>
-                    </View>
-                    <TouchableOpacity>
-                        <Text style={styles.forgotText}>Esqueceu a senha?</Text>
-                    </TouchableOpacity>
-                </View>
-
                 <TouchableOpacity style={styles.loginButton}>
-                    <Text style={styles.loginButtonText}>Login</Text>
+                    <Text style={styles.loginButtonText}>Cadastrar</Text>
                 </TouchableOpacity>
 
-                <Text style={styles.memberText}>Não está registrado?</Text>
+                <Text style={styles.memberText}>Já possui cadastro?</Text>
 
                 <TouchableOpacity style={styles.createAccountButton}>
-                    <Text style={styles.createAccountText}>Criar uma conta</Text>
+                    <Text style={styles.createAccountText}>Fazer login</Text>
                 </TouchableOpacity>
             </View>
         </LinearGradient>

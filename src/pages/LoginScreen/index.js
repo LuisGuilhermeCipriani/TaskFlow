@@ -10,12 +10,14 @@ import {
 import Checkbox from 'expo-checkbox';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import api from '../../services/api';
 
 export default function LoginScreen() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState('');
+    const navigation = useNavigation();
 
     return (
         <LinearGradient colors={['#3f2b96', '#b300ffff']} style={styles.container}>
@@ -28,7 +30,7 @@ export default function LoginScreen() {
 
             <View style={styles.loginBox}>
                 <View style={styles.inputContainer}>
-                    <FontAwesome name="user" size={20} color="#fff" style={styles.inputIcon} />
+                    <FontAwesome name="envelope" size={20} color="#fff" style={styles.inputIcon} />
                     <TextInput
                         style={styles.input}
                         placeholder="E-mail"
@@ -69,9 +71,9 @@ export default function LoginScreen() {
                     <Text style={styles.loginButtonText}>Login</Text>
                 </TouchableOpacity>
 
-                <Text style={styles.memberText}>Não está registrado?</Text>
+                <Text style={styles.memberText}>Não está cadastrado?</Text>
 
-                <TouchableOpacity style={styles.createAccountButton}>
+                <TouchableOpacity style={styles.createAccountButton} onPress={() => navigation.navigate('CreateLogin')}>
                     <Text style={styles.createAccountText}>Criar uma conta</Text>
                 </TouchableOpacity>
             </View>

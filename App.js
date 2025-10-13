@@ -1,16 +1,15 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import React, { useState, useEffect } from 'react';
-import api from './src/services/api';
-import LoginScreen from './src/pages/LoginScreen';
+import { NavigationContainer } from '@react-navigation/native';
+import StackRoutes from './src/routes/StackRoutes';
 
 export default function App() {
 
   return (
-    <View style={styles.container}>
-      <LoginScreen/>
+    <NavigationContainer style={styles.container}>
+      <StackRoutes />
       <StatusBar style="auto" />
-    </View>
+    </NavigationContainer>
   );
 }
 
