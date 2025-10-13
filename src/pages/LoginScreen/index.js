@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
 import {
     View,
     Text,
@@ -9,11 +10,12 @@ import {
 import Checkbox from 'expo-checkbox';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome } from '@expo/vector-icons';
+import api from '../../services/api';
 
 export default function LoginScreen() {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [rememberMe, setRememberMe] = useState(false);
+    const [rememberMe, setRememberMe] = useState('');
 
     return (
         <LinearGradient colors={['#3f2b96', '#b300ffff']} style={styles.container}>
@@ -31,8 +33,8 @@ export default function LoginScreen() {
                         style={styles.input}
                         placeholder="E-mail"
                         placeholderTextColor="#fff"
-                        value={username}
-                        onChangeText={setUsername}
+                        value={email}
+                        onChangeText={setEmail}
                     />
                 </View>
 
