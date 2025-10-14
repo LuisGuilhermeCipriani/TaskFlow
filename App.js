@@ -2,12 +2,14 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import StackRoutes from './src/routes/StackRoutes';
+import Toast from 'react-native-toast-message';
 
 export default function App() {
 
   return (
     <NavigationContainer style={styles.container}>
       <StackRoutes />
+      <Toast />
       <StatusBar style="auto" />
     </NavigationContainer>
   );

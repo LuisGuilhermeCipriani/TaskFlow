@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
 import {
     View,
     Text,
@@ -7,15 +6,40 @@ import {
     TouchableOpacity,
     StyleSheet,
 } from 'react-native';
-import Checkbox from 'expo-checkbox';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 import api from '../../services/api';
 
 export default function CreateLogin() {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const navigation = useNavigation();
+
+    async function registraUsuario(name, email, password) {
+        try {
+            const response = await api.post('auth/register', {
+                name,
+                email,
+                password
+            });
+
+            console.log('Usuário registrado com sucesso:', response.data);
+            Toast.show({
+                type: 'success',
+                text1: 'Cadastrado com sucesso!',
+            });
+        } catch (error) {
+            console.log(error)
+            if (error.response) {
+                console.error('Erro ao registrar usuário:', error.response.data.message);
+            } else {
+                console.error('Erro de rede ou requisição:', error.message);
+            }
+        }
+    }
 
     return (
         <LinearGradient colors={['#3f2b96', '#b300ffff']} style={styles.container}>
@@ -62,13 +86,13 @@ export default function CreateLogin() {
                     />
                 </View>
 
-                <TouchableOpacity style={styles.loginButton}>
+                <TouchableOpacity style={styles.loginButton} onPress={() => registraUsuario(name, email, password)}>
                     <Text style={styles.loginButtonText}>Cadastrar</Text>
                 </TouchableOpacity>
 
                 <Text style={styles.memberText}>Já possui cadastro?</Text>
 
-                <TouchableOpacity style={styles.createAccountButton}>
+                <TouchableOpacity style={styles.createAccountButton} onPress={() => navigation.navigate('Login')}>
                     <Text style={styles.createAccountText}>Fazer login</Text>
                 </TouchableOpacity>
             </View>
